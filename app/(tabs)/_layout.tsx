@@ -24,13 +24,13 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="profile"
+        name="index"
         options={{
-          title: 'Perfil',
+          title: 'Juega',
           tabBarIcon: ({ color }) => (
             <IconSymbol
               size={28}
-              name="person.fill"
+              name="gamecontroller.fill"
               color={color}
             />
           ),
@@ -50,13 +50,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="index"
+        name="profile"
         options={{
-          title: 'Juega',
+          title: 'Perfil',
           tabBarIcon: ({ color }) => (
             <IconSymbol
               size={28}
-              name="gamecontroller.fill"
+              name="person.fill"
               color={color}
             />
           ),
