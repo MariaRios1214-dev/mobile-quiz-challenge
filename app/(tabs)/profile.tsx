@@ -8,10 +8,10 @@ import {
   Text,
   TextInput,
 } from 'react-native';
+import { COLORS } from '../../constants/colors';
 import AppHeader from '../../src/components/AppHeader';
 import PrimaryButton from '../../src/components/PrimaryButton';
 import StatusMessage from '../../src/components/StatusMessage';
-import { COLORS } from '../../src/constants/colors';
 import { initDatabase } from '../../src/database/database';
 
 import {
