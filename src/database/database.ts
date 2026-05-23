@@ -6,7 +6,9 @@ export const database = SQLite.openDatabaseSync(
 
 export function initDatabase() {
   database.execSync(`
-    
+    PRAGMA journal_mode = WAL;
+    PRAGMA foreign_keys = ON;
+
     CREATE TABLE IF NOT EXISTS profile (
       id INTEGER PRIMARY KEY NOT NULL,
       name TEXT NOT NULL,
@@ -32,5 +34,13 @@ export function initDatabase() {
       played_at TEXT NOT NULL
     );
 
+    INSERT OR IGNORE INTO settings (
+      id,
+      difficulty,
+      question_count,
+      time_per_question,
+      theme
+    )
+    VALUES (1, 'easy', 5, 20, 'classic');
   `);
 }

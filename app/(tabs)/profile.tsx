@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,12 +7,12 @@ import {
   Text,
   TextInput,
 } from 'react-native';
+
 import { COLORS } from '../../constants/colors';
 import AppHeader from '../../src/components/AppHeader';
 import PrimaryButton from '../../src/components/PrimaryButton';
 import StatusMessage from '../../src/components/StatusMessage';
 import { initDatabase } from '../../src/database/database';
-
 import {
   getProfile,
   saveProfile,
@@ -22,7 +21,7 @@ import {
 export default function ProfileScreen() {
   const [name, setName] = useState('');
   const [nickname, setNickname] = useState('');
-  const [avatar, setAvatar] = useState('👩‍💻');
+  const [avatar, setAvatar] = useState('Jugador');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export default function ProfileScreen() {
   function handleSaveProfile() {
     if (!name.trim() || !nickname.trim()) {
       setMessage(
-        '⚠️ Nombre y alias son obligatorios'
+        'Nombre y alias son obligatorios'
       );
 
       return;
@@ -49,11 +48,11 @@ export default function ProfileScreen() {
     saveProfile({
       name,
       nickname,
-      avatar,
+      avatar: avatar.trim() || 'Jugador',
     });
 
     setMessage(
-      '✅ Perfil guardado correctamente'
+      'Perfil guardado correctamente'
     );
   }
 
@@ -92,7 +91,7 @@ export default function ProfileScreen() {
         <TextInput
           style={styles.input}
           value={avatar}
-          placeholder="Ej: ninja 🥷, robot 🤖, etc."
+          placeholder="Ej: ninja, robot, capitan"
           placeholderTextColor={COLORS.inactive}
           onChangeText={setAvatar}
         />
