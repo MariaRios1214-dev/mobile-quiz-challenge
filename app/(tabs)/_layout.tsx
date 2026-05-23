@@ -3,7 +3,7 @@ import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { COLORS } from '../../src/constants/colors';
+import { COLORS } from '../../constants/colors';
 
 export default function TabLayout() {
   return (
@@ -24,13 +24,13 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="profile"
+        name="index"
         options={{
-          title: 'Perfil',
+          title: 'Juega',
           tabBarIcon: ({ color }) => (
             <IconSymbol
               size={28}
-              name="person.fill"
+              name="gamecontroller.fill"
               color={color}
             />
           ),
@@ -50,13 +50,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="index"
+        name="profile"
         options={{
-          title: 'Juega',
+          title: 'Perfil',
           tabBarIcon: ({ color }) => (
             <IconSymbol
               size={28}
-              name="gamecontroller.fill"
+              name="person.fill"
               color={color}
             />
           ),
